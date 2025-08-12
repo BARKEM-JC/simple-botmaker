@@ -3,7 +3,7 @@ import ast
 import importlib.util
 import builtins
 
-allowed_files = ["HighLevelFunctions.py", "LowLevelFunctions.py", "Globals.py"]
+allowed_files = ["simple_botmaker/high_level_functions.py", "simple_botmaker/low_level_functions.py", "simple_botmaker/globals.py"]
 script_path = sys.argv[-1]
 allowed_env = {}
 
@@ -133,7 +133,30 @@ def static_check(script_path, allowed_env):
     if not checker.errors:
         print("No issues found")
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the console script."""
+    if len(sys.argv) < 2:
+        print("Usage: simple-botmaker-interpreter [--check] <script.py>")
+        sys.exit(1)
+    
+    script_path = sys.argv[-1]
+    
+    if not os.path.exists(script_path):
+        print(f"Error: Script file '{script_path}' not found.")
+        sys.exit(1)
+    
+    # Load allowed environment
+    allowed_env = {}
+    for filepath in allowed_files:
+        if os.path.exists(filepath):
+            mod = load_module(filepath)
+            for name in dir(mod):
+                if not name.startswith("__"):
+                    allowed_env[name] = getattr(mod, name)
+    
+    with open(script_path, "r") as f:
+        script_source = f.read()
+    
     if len(sys.argv) > 2 and sys.argv[1] == "--check":
         static_check(script_path, allowed_env)
     else:
@@ -144,3 +167,6 @@ if __name__ == "__main__":
         checker.visit(tree)
         env = allowed_env.copy()
         exec(compile(tree, script_path, "exec"), env)
+
+if __name__ == "__main__":
+    main()

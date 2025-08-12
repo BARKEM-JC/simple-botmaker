@@ -5,7 +5,7 @@ import zipfile
 import cv2
 import numpy as np
 from mss import mss
-from Globals import SETTINGS
+from .globals import SETTINGS
 import subprocess
 import pywinctl as pwc
 import subprocess
@@ -24,7 +24,7 @@ def ensure_capture2text_installed():
 
     Parameters:
         install_dir (str): Optional directory to install/extract Capture2Text.
-                           Defaults to a folder in user's AppData\Local\Capture2Text
+                           Defaults to a folder in user's AppData\\Local\\Capture2Text
     """
     install_dir = os.getenv("LOCALAPPDATA")
 

@@ -9,11 +9,11 @@ import pyautogui
 import tkinter as tk
 from tkinter import simpledialog
 from mss import mss
-from LowLevelFunctions import TakeRegionScreenshot, ConvertToThreshold, Capture2Text, LoadFrameFromPath, \
+from .low_level_functions import TakeRegionScreenshot, ConvertToThreshold, Capture2Text, LoadFrameFromPath, \
     GetScreenResolution, GetWindowCoordinatesFromScreenCoordinates, \
     ConvertBoundingWidthHeight_ScreenToWindow, GetWindowByName, \
     ConvertBoundingWidthHeight_WindowToScreen, GetScreenCoordinatesFromWindowCoordinates
-from Globals import *
+from .globals import SETTINGS
 
 def GetPixelColour(x, y):
     with mss() as sct:
